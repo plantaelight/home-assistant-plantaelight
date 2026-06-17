@@ -1,0 +1,32 @@
+{
+  "config": {
+    "step": {
+      "pick_implementation": {
+        "title": "Pick an authentication method"
+      },
+      "reauth_confirm": {
+        "title": "Reauthenticate PlantaeLight",
+        "description": "Your PlantaeLight session expired or was revoked. Sign in again to continue."
+      }
+    },
+    "abort": {
+      "already_configured": "PlantaeLight is already configured.",
+      "already_in_progress": "Configuration flow is already in progress.",
+      "oauth_error": "Received invalid token data from PlantaeLight.",
+      "oauth_timeout": "Timed out resolving OAuth token.",
+      "missing_configuration": "The PlantaeLight integration is not configured. Add an OAuth application credential first.",
+      "authorize_url_timeout": "Timed out generating the authorize URL.",
+      "no_url_available": "No URL available. See the documentation for help."
+    },
+    "create_entry": {
+      "default": "Successfully linked your PlantaeLight account."
+    }
+  },
+  "entity": {
+    "select": {
+      "recipe": {
+        "name": "Recipe"
+      }
+    }
+  }
+}
