@@ -21,12 +21,5 @@
     "create_entry": {
       "default": "Successfully linked your PlantaeLight account."
     }
-  },
-  "entity": {
-    "select": {
-      "recipe": {
-        "name": "Recipe"
-      }
-    }
   }
 }

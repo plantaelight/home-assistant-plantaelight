@@ -18,7 +18,7 @@ from .api import PlantaeLightApiClient
 from .const import DOMAIN, OAUTH2_CLIENT_ID
 from .coordinator import PlantaeLightCoordinator
 
-PLATFORMS: list[Platform] = [Platform.LIGHT, Platform.SELECT]
+PLATFORMS: list[Platform] = [Platform.LIGHT]
 
 type PlantaeLightConfigEntry = ConfigEntry[PlantaeLightCoordinator]
 

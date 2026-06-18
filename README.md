@@ -1,9 +1,7 @@
 # PlantaeLight for Home Assistant
 
 Control your [PlantaeLight](https://plantaelight.com) grow lights from Home
-Assistant. Each device appears as a **dimmable light** (on/off + brightness)
-plus a **Recipe selector** (`select`) exposing your saved grow recipes as
-modes.
+Assistant. Each device appears as a **dimmable light** (on/off + brightness).
 
 > **Requires a PlantaeLight Pro subscription** and the Home Assistant
 > integration to be enabled for your account. It's a cloud-polling
@@ -19,10 +17,9 @@ PlantaeLight app uses, so no device firmware change is needed:
 |---|---|
 | Account linking (Cognito OAuth2) | ✅ works |
 | Device discovery | ✅ works |
-| Recipe list as a `select` | ✅ works |
 | Reachability (`available`) | ✅ real (device presence) |
-| On/off, brightness, recipe **reads** | ✅ from last command (`DeviceCommands`) |
-| On/off, brightness, recipe **actuation** | ✅ publishes the `/lighting` payload |
+| On/off + brightness **reads** | ✅ from last command (`DeviceCommands`) |
+| On/off + brightness **actuation** | ✅ publishes the `/lighting` payload |
 
 Brightness is the master `BB` byte of the light payload; off is an all-zero
 payload. See the backend `docs/integrations/README.md` §1a for the control
