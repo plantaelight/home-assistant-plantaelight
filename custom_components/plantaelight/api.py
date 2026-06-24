@@ -9,6 +9,7 @@ token HA would hand us by default.
 from __future__ import annotations
 
 from typing import Any
+from urllib.parse import quote
 
 from aiohttp import ClientResponseError, ClientSession
 from homeassistant.helpers import config_entry_oauth2_flow
@@ -67,7 +68,7 @@ class PlantaeLightApiClient:
 
     async def async_get_state(self, device_id: str) -> dict:
         return await self._request(
-            "GET", f"/integrations/v1/devices/{device_id}/state"
+            "GET", f"/integrations/v1/devices/{quote(str(device_id), safe='')}/state"
         )
 
     # ── writes ──
@@ -87,5 +88,5 @@ class PlantaeLightApiClient:
         if mode_id is not None:
             body["modeId"] = mode_id
         return await self._request(
-            "POST", f"/integrations/v1/devices/{device_id}/command", json=body
+            "POST", f"/integrations/v1/devices/{quote(str(device_id), safe='')}/command", json=body
         )
