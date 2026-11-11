@@ -1,0 +1,4 @@
+# Known gitleaks findings, reviewed 2026-11-11: none is a live secret.
+# Each line is one finding's fingerprint (commit:file:rule:line).
+# Cognito OAuth client id (public)
+89b55d517b9c242352611e6951f371b0755bf1f3:custom_components/plantaelight/const.py:generic-api-key:23
