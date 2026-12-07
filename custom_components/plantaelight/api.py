@@ -80,6 +80,7 @@ class PlantaeLightApiClient:
         brightness_pct: int | None = None,
         mode_id: str | None = None,
         channels: dict[int, int] | None = None,
+        recipe: dict | None = None,
     ) -> dict:
         body: dict[str, Any] = {}
         if power is not None:
@@ -88,6 +89,9 @@ class PlantaeLightApiClient:
             body["brightnessPct"] = brightness_pct
         if mode_id is not None:
             body["modeId"] = mode_id
+        if recipe is not None:
+            # {"id": <recipeId> | None (stop), "timeZone": <IANA>}
+            body["recipe"] = recipe
         if channels:
             body["channels"] = [
                 {"position": int(p), "value": int(v)} for p, v in channels.items()

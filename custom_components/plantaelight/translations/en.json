@@ -27,6 +27,11 @@
       "brightness": {
         "name": "Brightness"
       }
+    },
+    "select": {
+      "recipe": {
+        "name": "Recipe"
+      }
     }
   }
 }

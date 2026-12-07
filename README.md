@@ -2,7 +2,7 @@
 
 Control your [PlantaeLight](https://plantaelight.com) grow lights from Home
 Assistant. Each device appears as a **dimmable light** (on/off + brightness)
-plus a **Brightness** slider and one **0–100 % slider per colour channel** (for example Deep Blue, Hyper
+plus a **Brightness** slider, a **Recipe** selector and one **0–100 % slider per colour channel** (for example Deep Blue, Hyper
 Red, Far Red, White, named like in the PlantaeLight app).
 
 > **Requires a PlantaeLight Pro subscription** and the Home Assistant
@@ -22,6 +22,7 @@ PlantaeLight app uses, so no device firmware change is needed:
 | Reachability (`available`) | ✅ real (device presence) |
 | On/off + brightness **reads** | ✅ from last command (`DeviceCommands`) |
 | On/off + brightness **actuation** | ✅ publishes the `/lighting` payload |
+| Recipe (`select`): pick one to start it (stage 1, lights' day starts now in HA's time zone, replaces the running one); "No recipe" stops it | ✅ |
 | Colour channels (one `number` slider each) | ✅ read + set; the other channels and brightness stay as they are |
 
 Brightness is the master `BB` byte of the light payload; off is an all-zero
