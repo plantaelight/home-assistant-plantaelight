@@ -14,7 +14,7 @@
       "already_in_progress": "Configuration flow is already in progress.",
       "oauth_error": "Received invalid token data from PlantaeLight.",
       "oauth_timeout": "Timed out resolving OAuth token.",
-      "missing_configuration": "The PlantaeLight integration is not configured. Add an OAuth application credential first.",
+      "missing_configuration": "The PlantaeLight sign-in could not be prepared. Restart Home Assistant and try again.",
       "authorize_url_timeout": "Timed out generating the authorize URL.",
       "no_url_available": "No URL available. See the documentation for help."
     },

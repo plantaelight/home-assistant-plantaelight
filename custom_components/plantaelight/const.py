@@ -21,7 +21,8 @@ API_TOKEN_KIND = "id_token"
 # component pre-registers this credential (see __init__.async_setup) so the
 # user never has to paste a client id/secret.
 OAUTH2_CLIENT_ID = "9tgjkeasegekq45eb5cl6ao3f"
-OAUTH2_DOMAIN = "pl-iot-pliotpliotauth65ba9139.auth.eu-central-1.amazoncognito.com"
+# Branded Cognito custom domain (managed login, same style as the AI connector).
+OAUTH2_DOMAIN = "login.plantaelight.com"
 OAUTH2_AUTHORIZE = f"https://{OAUTH2_DOMAIN}/oauth2/authorize"
 OAUTH2_TOKEN = f"https://{OAUTH2_DOMAIN}/oauth2/token"
 # `openid` is required for Cognito to return an id_token (the token the

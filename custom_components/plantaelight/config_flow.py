@@ -7,6 +7,7 @@ from typing import Any
 from homeassistant.helpers import config_entry_oauth2_flow
 
 from .const import DOMAIN
+from .oauth import async_register_implementation
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -16,14 +17,21 @@ class PlantaeLightOAuth2FlowHandler(
 ):
     """Config flow to handle PlantaeLight OAuth2 authentication.
 
-    Scope + PKCE are supplied by the implementation
-    (application_credentials.PlantaeLightPkceImplementation)."""
+    Scope + PKCE are supplied by the built-in implementation
+    (oauth.PlantaeLightPkceImplementation), registered here because
+    async_setup has not run yet when the first flow starts."""
 
     DOMAIN = DOMAIN
 
     @property
     def logger(self) -> logging.Logger:
         return _LOGGER
+
+    async def async_step_user(
+        self, user_input: dict[str, Any] | None = None
+    ) -> config_entry_oauth2_flow.FlowResult:
+        async_register_implementation(self.hass)
+        return await super().async_step_user(user_input)
 
     async def async_oauth_create_entry(self, data: dict[str, Any]) -> Any:
         """Single account per HA install — guard against duplicates."""

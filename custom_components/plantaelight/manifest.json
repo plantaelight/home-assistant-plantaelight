@@ -1,13 +1,24 @@
 {
   "domain": "plantaelight",
   "name": "PlantaeLight",
-  "codeowners": ["@plantaelight"],
+  "categories": [
+    "garden_plants",
+    "lighting"
+  ],
+  "codeowners": [
+    "@plantaelight"
+  ],
   "config_flow": true,
-  "dependencies": ["application_credentials"],
+  "connectivity": [
+    "cloud"
+  ],
+  "dependencies": [
+    "auth"
+  ],
   "documentation": "https://github.com/plantaelight/home-assistant-plantaelight",
   "integration_type": "hub",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/plantaelight/home-assistant-plantaelight/issues",
   "requirements": [],
-  "version": "0.1.0"
+  "version": "0.1.1"
 }
