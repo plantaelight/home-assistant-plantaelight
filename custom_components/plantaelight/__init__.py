@@ -8,13 +8,17 @@ from homeassistant.helpers import (
     aiohttp_client,
     config_entry_oauth2_flow,
 )
+from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.typing import ConfigType
 
 from .api import PlantaeLightApiClient
+from .const import DOMAIN
 from .coordinator import PlantaeLightCoordinator
 from .oauth import async_register_implementation
 
 PLATFORMS: list[Platform] = [Platform.LIGHT]
+
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 type PlantaeLightConfigEntry = ConfigEntry[PlantaeLightCoordinator]
 
