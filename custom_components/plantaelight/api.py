@@ -79,6 +79,7 @@ class PlantaeLightApiClient:
         power: str | None = None,
         brightness_pct: int | None = None,
         mode_id: str | None = None,
+        channels: dict[int, int] | None = None,
     ) -> dict:
         body: dict[str, Any] = {}
         if power is not None:
@@ -87,6 +88,10 @@ class PlantaeLightApiClient:
             body["brightnessPct"] = brightness_pct
         if mode_id is not None:
             body["modeId"] = mode_id
+        if channels:
+            body["channels"] = [
+                {"position": int(p), "value": int(v)} for p, v in channels.items()
+            ]
         return await self._request(
             "POST", f"/integrations/v1/devices/{quote(str(device_id), safe='')}/command", json=body
         )

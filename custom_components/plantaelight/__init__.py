@@ -16,7 +16,7 @@ from .const import DOMAIN
 from .coordinator import PlantaeLightCoordinator
 from .oauth import async_register_implementation
 
-PLATFORMS: list[Platform] = [Platform.LIGHT]
+PLATFORMS: list[Platform] = [Platform.LIGHT, Platform.NUMBER]
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 

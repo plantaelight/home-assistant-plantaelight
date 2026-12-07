@@ -39,5 +39,8 @@ MIN_POLL_INTERVAL = 30
 CAP_ONOFF = "onoff"
 CAP_BRIGHTNESS = "brightness"
 CAP_RECIPE = "recipe"
+# Per-colour-channel control: the device lists `channels` [{position, colorId,
+# name, key}] and its state carries `channels` [{position, value 0-100}].
+CAP_CHANNELS = "channels"
 
 MANUFACTURER = "PlantaeLight"
