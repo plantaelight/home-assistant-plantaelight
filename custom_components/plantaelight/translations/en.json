@@ -21,5 +21,12 @@
     "create_entry": {
       "default": "Successfully linked your PlantaeLight account."
     }
+  },
+  "entity": {
+    "number": {
+      "brightness": {
+        "name": "Brightness"
+      }
+    }
   }
 }

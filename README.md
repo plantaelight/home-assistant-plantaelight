@@ -2,7 +2,7 @@
 
 Control your [PlantaeLight](https://plantaelight.com) grow lights from Home
 Assistant. Each device appears as a **dimmable light** (on/off + brightness)
-plus one **0–100 % slider per colour channel** (for example Deep Blue, Hyper
+plus a **Brightness** slider and one **0–100 % slider per colour channel** (for example Deep Blue, Hyper
 Red, Far Red, White, named like in the PlantaeLight app).
 
 > **Requires a PlantaeLight Pro subscription** and the Home Assistant
