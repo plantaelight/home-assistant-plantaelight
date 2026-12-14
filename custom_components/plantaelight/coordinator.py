@@ -59,6 +59,8 @@ class PlantaeLightCoordinator(DataUpdateCoordinator[dict[str, dict]]):
             dev_id = dev["id"]
             try:
                 dev["state"] = await self.client.async_get_state(dev_id)
+            except PlantaeLightAuthError as err:
+                raise ConfigEntryAuthFailed(str(err)) from err
             except PlantaeLightApiError as err:
                 _LOGGER.debug("state fetch failed for %s: %s", dev_id, err)
                 dev.setdefault("state", {"reachable": False})

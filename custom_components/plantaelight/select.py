@@ -84,7 +84,7 @@ class PlantaeLightRecipe(PlantaeLightEntity, SelectEntity):
             if match is None:
                 return
             recipe = {"id": match["id"], "timeZone": str(self.hass.config.time_zone)}
-        state = await self.coordinator.client.async_command(self._device_id, recipe=recipe)
+        state = await self._async_command(recipe=recipe)
         if isinstance(state, dict) and self._device_id in self.coordinator.data:
             data = dict(self.coordinator.data)
             data[self._device_id] = {**data[self._device_id], "state": state}

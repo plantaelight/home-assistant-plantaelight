@@ -4,6 +4,7 @@ from __future__ import annotations
 import logging
 from typing import Any
 
+from homeassistant.config_entries import SOURCE_REAUTH
 from homeassistant.helpers import config_entry_oauth2_flow
 
 from .const import DOMAIN
@@ -34,8 +35,16 @@ class PlantaeLightOAuth2FlowHandler(
         return await super().async_step_user(user_input)
 
     async def async_oauth_create_entry(self, data: dict[str, Any]) -> Any:
-        """Single account per HA install — guard against duplicates."""
+        """Single account per HA install — guard against duplicates.
+
+        On reauth, store the new token in the existing entry and reload it
+        instead of aborting as already configured."""
         await self.async_set_unique_id(DOMAIN)
+        if self.source == SOURCE_REAUTH:
+            self._abort_if_unique_id_mismatch()
+            return self.async_update_reload_and_abort(
+                self._get_reauth_entry(), data=data
+            )
         self._abort_if_unique_id_configured()
         return self.async_create_entry(title="PlantaeLight", data=data)
 

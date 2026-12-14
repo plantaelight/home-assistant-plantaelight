@@ -16,7 +16,9 @@
       "oauth_timeout": "Timed out resolving OAuth token.",
       "missing_configuration": "The PlantaeLight sign-in could not be prepared. Restart Home Assistant and try again.",
       "authorize_url_timeout": "Timed out generating the authorize URL.",
-      "no_url_available": "No URL available. See the documentation for help."
+      "no_url_available": "No URL available. See the documentation for help.",
+      "reauth_successful": "Re-authentication was successful.",
+      "unique_id_mismatch": "Sign in with the same PlantaeLight account."
     },
     "create_entry": {
       "default": "Successfully linked your PlantaeLight account."
@@ -32,6 +34,14 @@
       "recipe": {
         "name": "Recipe"
       }
+    }
+  },
+  "exceptions": {
+    "command_failed": {
+      "message": "Could not send the command to PlantaeLight: {error}"
+    },
+    "auth_failed": {
+      "message": "Your PlantaeLight sign-in is no longer valid. Re-authenticate the PlantaeLight integration and try again."
     }
   }
 }

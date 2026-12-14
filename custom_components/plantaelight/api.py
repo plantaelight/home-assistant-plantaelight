@@ -11,18 +11,24 @@ from __future__ import annotations
 from typing import Any
 from urllib.parse import quote
 
-from aiohttp import ClientResponseError, ClientSession
+from aiohttp import ClientError, ClientResponseError, ClientSession
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import config_entry_oauth2_flow
 
 from .const import API_BASE
 
 
-class PlantaeLightAuthError(Exception):
-    """Raised when the backend rejects our token (401/403)."""
+class PlantaeLightError(HomeAssistantError):
+    """Base error of the PlantaeLight API client."""
 
 
-class PlantaeLightApiError(Exception):
-    """Raised on any other non-2xx response."""
+class PlantaeLightAuthError(PlantaeLightError):
+    """Raised when the backend rejects our token (401/403) or the token
+    can't be refreshed."""
+
+
+class PlantaeLightApiError(PlantaeLightError):
+    """Raised on any other non-2xx response, connection error or timeout."""
 
 
 class PlantaeLightApiClient:
@@ -44,7 +50,16 @@ class PlantaeLightApiClient:
         return token.get("id_token") or token["access_token"]
 
     async def _request(self, method: str, path: str, **kw: Any) -> Any:
-        headers = {"Authorization": f"Bearer {await self._bearer()}"}
+        try:
+            bearer = await self._bearer()
+        except ClientResponseError as err:
+            # Cognito refused the refresh token (revoked / expired).
+            if 400 <= err.status < 500:
+                raise PlantaeLightAuthError(f"token refresh failed: {err}") from err
+            raise PlantaeLightApiError(f"token refresh failed: {err}") from err
+        except (ClientError, TimeoutError) as err:
+            raise PlantaeLightApiError(f"token refresh failed: {err!r}") from err
+        headers = {"Authorization": f"Bearer {bearer}"}
         try:
             async with self._web.request(
                 method, f"{API_BASE}{path}", headers=headers, **kw
@@ -57,6 +72,8 @@ class PlantaeLightApiClient:
                 return await resp.json()
         except ClientResponseError as err:
             raise PlantaeLightApiError(str(err)) from err
+        except (ClientError, TimeoutError) as err:
+            raise PlantaeLightApiError(f"{method} {path} failed: {err!r}") from err
 
     # ── reads ──
     async def async_get_meta(self) -> dict:

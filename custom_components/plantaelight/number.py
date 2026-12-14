@@ -70,9 +70,7 @@ class PlantaeLightBrightness(_PercentSlider):
         return self._state.get("brightnessPct")
 
     async def async_set_native_value(self, value: float) -> None:
-        self._apply(await self.coordinator.client.async_command(
-            self._device_id, brightness_pct=round(value)
-        ))
+        self._apply(await self._async_command(brightness_pct=round(value)))
 
 
 class PlantaeLightChannel(_PercentSlider):
@@ -95,6 +93,4 @@ class PlantaeLightChannel(_PercentSlider):
         return None
 
     async def async_set_native_value(self, value: float) -> None:
-        self._apply(await self.coordinator.client.async_command(
-            self._device_id, channels={self._position: round(value)}
-        ))
+        self._apply(await self._async_command(channels={self._position: round(value)}))
